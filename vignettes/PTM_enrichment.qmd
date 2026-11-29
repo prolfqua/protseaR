@@ -34,7 +34,7 @@ required_packages <- c(
   "jsonlite",
   "knitr",
   "patchwork",
-  "protsea"
+  "protseaR"
 )
 missing_packages <- required_packages[
   !vapply(required_packages, requireNamespace, quietly = TRUE, FUN.VALUE = logical(1))
@@ -59,7 +59,7 @@ knitr::opts_chunk$set(
 
 input_candidates <- c(
   params$json_path,
-  system.file("extdata", "PTM_DPA_gsea_result.json.gz", package = "protsea"),
+  system.file("extdata", "PTM_DPA_gsea_result.json.gz", package = "protseaR"),
   file.path("..", "inst", "extdata", "PTM_DPA_gsea_result.json.gz"),
   file.path("inst", "extdata", "PTM_DPA_gsea_result.json.gz")
 )
@@ -73,7 +73,7 @@ json_path <- normalizePath(input_candidates[[1L]], mustWork = TRUE)
 payload <- jsonlite::fromJSON(json_path, simplifyVector = FALSE)
 
 abstract_candidates <- c(
-  system.file("report-assets", "ptm-enrichment.svg", package = "protsea"),
+  system.file("report-assets", "ptm-enrichment.svg", package = "protseaR"),
   file.path("..", "inst", "report-assets", "ptm-enrichment.svg"),
   file.path("inst", "report-assets", "ptm-enrichment.svg")
 )
@@ -122,7 +122,7 @@ if (length(missing_categories) || length(unexpected_categories)) {
   )
 }
 
-decoded <- protsea::decode_gsea_json(json_path)
+decoded <- protseaR::decode_gsea_json(json_path)
 analysis_label <- params$analysis_label
 if (is.null(analysis_label) || !length(analysis_label) || !nzchar(analysis_label)) {
   analysis_label <- payload$metadata$analysis
@@ -919,7 +919,7 @@ provenance <- data.frame(
     paste(unname(method_labels), collapse = "; "),
     format(fdr_threshold),
     top_terms,
-    paste0("protsea ", utils::packageVersion("protsea")),
+    paste0("protseaR ", utils::packageVersion("protseaR")),
     generated_at,
     qmd_source
   ),

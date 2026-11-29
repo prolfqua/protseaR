@@ -1,4 +1,6 @@
-# protsea 0.1.0
+# protseaR 0.1.0
+
+- Renamed from protsea to protseaR; the Python package for the same GSEA exchange format takes the name protsea. Code calling `protsea::` now calls `protseaR::`.
 
 - The GSEA round-trip vignette builds again with clusterProfiler 4.20 (Bioconductor 3.23). That release removed the `by` argument of `GSEA()`, so the vignette no longer passes `by = "fgsea"`.
 

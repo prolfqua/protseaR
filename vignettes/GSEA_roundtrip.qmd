@@ -1,6 +1,6 @@
 ---
 title: "clusterProfiler GSEA JSON round trip"
-subtitle: "Run with fgsea, serialize with protsea, reconstruct, and plot"
+subtitle: "Run with fgsea, serialize with protseaR, reconstruct, and plot"
 format: html
 vignette: >
   %\VignetteIndexEntry{clusterProfiler GSEA JSON round trip}
@@ -8,7 +8,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-This article demonstrates the complete native GSEA exchange path. We run a pre-ranked analysis with `clusterProfiler::GSEA()` and its fgsea backend, serialize the resulting `gseaResult` with protsea, reconstruct it from JSON, verify the preserved data, and create clusterProfiler/enrichplot figures from the reconstructed object. Reconstruction does not rerun enrichment or permutation testing.
+This article demonstrates the complete native GSEA exchange path. We run a pre-ranked analysis with `clusterProfiler::GSEA()` and its fgsea backend, serialize the resulting `gseaResult` with protseaR, reconstruct it from JSON, verify the preserved data, and create clusterProfiler/enrichplot figures from the reconstructed object. Reconstruction does not rerun enrichment or permutation testing.
 
 ## Prepare a ranked list and gene sets
 
@@ -66,17 +66,17 @@ native@result[, c("ID", "Description", "enrichmentScore", "NES", "p.adjust")]
 ```{r}
 #| label: serialize
 #| echo: true
-document <- protsea::gsea_result_data(
+document <- protseaR::gsea_result_data(
   results = list(treatment_vs_control = native),
   category = "Example pathways",
   method = "fgsea"
 )
 
 json_path <- tempfile(fileext = ".json")
-protsea::write_gsea_result_json(document, json_path)
+protseaR::write_gsea_result_json(document, json_path)
 json_text <- paste(readLines(json_path, warn = FALSE), collapse = "\n")
 
-restored <- protsea::decode_gsea_json(json_text)[["treatment_vs_control"]][["Example pathways"]]
+restored <- protseaR::decode_gsea_json(json_text)[["treatment_vs_control"]][["Example pathways"]]
 
 data.frame(
   Property = c("Result table", "Ranked list", "Gene sets", "GSEA parameters"),

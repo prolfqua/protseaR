@@ -1,4 +1,4 @@
-Package: protsea
+Package: protseaR
 Title: Exchange and Visualize Proteomics Enrichment Results
 Version: 0.1.0
 Authors@R:
@@ -7,8 +7,8 @@ Description: Exchanges STRING and clusterProfiler enrichment results through
     a shared JSON format. Preserves native GSEA statistics and ranked inputs
     for reconstruction of enrichment plots and running-score curves.
 License: MIT + file LICENSE
-URL: https://github.com/prolfqua/protsea
-BugReports: https://github.com/prolfqua/protsea/issues
+URL: https://github.com/prolfqua/protseaR
+BugReports: https://github.com/prolfqua/protseaR/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports: 

@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(protsea)
+library(protseaR)
 
-test_check("protsea")
+test_check("protseaR")

@@ -99,7 +99,7 @@ test_that("empty results and readable identifiers round-trip", {
 })
 
 test_that("STRING conversions do not invent native statistics", {
-  doc <- read_gsea_json(system.file("extdata", "WU2848501_gsea_result.json.gz", package = "protsea"))
+  doc <- read_gsea_json(system.file("extdata", "WU2848501_gsea_result.json.gz", package = "protseaR"))
   raw <- attr(doc, "raw_data")[[1]]
   gr <- build_gseaResult(raw$cats[[1]], raw$gene_pool, raw$rank_list)
   expect_true(all(is.na(gr@result$NES)))

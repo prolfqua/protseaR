@@ -14,10 +14,10 @@ JSON the report reads.}
 and is shown on the landing page.}
 
 \item{doc_dir}{Directory holding \code{GSEA_report.qmd}, normally
-\code{system.file("templates", package = "protsea")}.}
+\code{system.file("templates", package = "protseaR")}.}
 
 \item{templates_dir}{Directory holding \code{index.qmd}, normally
-\code{system.file("templates", package = "protsea")}.}
+\code{system.file("templates", package = "protseaR")}.}
 }
 \value{
 Invisibly, the paths of the rendered HTML files.

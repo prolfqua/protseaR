@@ -1,4 +1,4 @@
-# protsea development
+# protseaR development
 
 Standalone R package for shared enrichment JSON and clusterProfiler conversions, extracted from stringdbpy. See README.md for the JSON contract and NEWS.md for changes.
 

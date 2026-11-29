@@ -1,19 +1,19 @@
-# protsea
+# protseaR
 
-[Documentation and vignette](https://prolfqua.github.io/protsea/)
+[Documentation and vignette](https://prolfqua.github.io/protseaR/)
 
 Shared enrichment JSON and clusterProfiler plotting conversions, extracted from `stringdbpy/stringGSEAplot` (source commit `7032a69`). Install with `make install`; run tests with `make test`. Report QMD sources live in `vignettes/` and are built and installed with the package.
 
 ## Native GSEA round trip
 
 ```r
-document <- protsea::gsea_result_data(
+document <- protseaR::gsea_result_data(
   list(treatment_vs_control = result), # clusterProfiler::GSEA() result
   category = "PTMSEA"
 )
 json <- as.character(jsonlite::toJSON(document, auto_unbox = TRUE, digits = NA, na = "null"))
 # Store json directly in MuData uns; no intermediate file is required.
-restored <- protsea::decode_gsea_json(json)$treatment_vs_control$PTMSEA
+restored <- protseaR::decode_gsea_json(json)$treatment_vs_control$PTMSEA
 enrichplot::gseaplot2(restored, geneSetID = 1)
 ```
 
