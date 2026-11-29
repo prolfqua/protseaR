@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>news – protsea</title>
+<title>news – protseaR</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -86,7 +86,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">protsea</span>
+    <span class="navbar-title">protseaR</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -95,7 +95,7 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/prolfqua/protsea"> <i class="bi bi-github" role="img" aria-label="protsea GitHub">
+    <a class="nav-link" href="https://github.com/prolfqua/protseaR"> <i class="bi bi-github" role="img" aria-label="protseaR GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -247,9 +247,11 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<section id="protsea-0.1.0" class="level1">
-<h1>protsea 0.1.0</h1>
+<section id="protsear-0.1.0" class="level1">
+<h1>protseaR 0.1.0</h1>
 <ul>
+<li><p>Renamed from protsea to protseaR; the Python package for the same GSEA exchange format takes the name protsea. Code calling <code>protsea::</code> now calls <code>protseaR::</code>.</p></li>
+<li><p>Ships the JSON Schema of the GSEA document (<code>inst/schema/gsea_result.schema.json</code>, copied from the Python package protsea), and the tests check written documents and the shipped examples against it.</p></li>
 <li><p>The GSEA round-trip vignette builds again with clusterProfiler 4.20 (Bioconductor 3.23). That release removed the <code>by</code> argument of <code>GSEA()</code>, so the vignette no longer passes <code>by = "fgsea"</code>.</p></li>
 <li><p>Every decoded result is put into the order clusterProfiler returns: GSEA results by adjusted p-value then descending absolute NES, over-representation results by p-value. enrichplot’s <code>dotplot()</code> and the other <code>showCategory</code> views take the first rows, so a document written in another order, such as gseapy-based MEA in kinase-name order or a STRING table, showed arbitrary terms instead of the most significant ones.</p></li>
 <li><p>Own how a GSEAResult document reaches disk, not only its structure. <code>write_gsea_result_json()</code> and the new <code>write_gsea_json_text()</code> / <code>read_gsea_json_text()</code> write and read a document gzipped whenever the path ends in <code>.gz</code>, and <code>read_gsea_json()</code> follows, so a <code>.json.gz</code> opens with any gzip reader. The text pair keeps a document byte for byte, which matters for documents assembled by splicing rather than by re-serializing.</p></li>
@@ -752,4 +754,4 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/prolfqua/protsea/blob/main/NEWS.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/prolfqua/protseaR/blob/main/NEWS.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div></div></footer></body></html>

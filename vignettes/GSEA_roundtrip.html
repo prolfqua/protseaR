@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>clusterProfiler GSEA JSON round trip – protsea</title>
+<title>clusterProfiler GSEA JSON round trip – protseaR</title>
 <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -4315,7 +4315,7 @@ vertical-align: middle;
   <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">protsea</span>
+    <span class="navbar-title">protseaR</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -4324,7 +4324,7 @@ vertical-align: middle;
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
 <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/prolfqua/protsea"> <i class="bi bi-github" role="img" aria-label="protsea GitHub">
+    <a class="nav-link" href="https://github.com/prolfqua/protseaR"> <i class="bi bi-github" role="img" aria-label="protseaR GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4466,7 +4466,7 @@ vertical-align: middle;
 <!-- main -->
 <main class="content column-page-right" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../vignettes/GSEA_roundtrip.html">Articles</a></li><li class="breadcrumb-item"><a href="../vignettes/GSEA_roundtrip.html">clusterProfiler GSEA JSON round trip</a></li></ol></nav><div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">clusterProfiler GSEA JSON round trip</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
-<p class="subtitle lead">Run with fgsea, serialize with protsea, reconstruct, and plot</p>
+<p class="subtitle lead">Run with fgsea, serialize with protseaR, reconstruct, and plot</p>
 </div>
 
 
@@ -4480,7 +4480,7 @@ vertical-align: middle;
   
 
 
-</header><p>This article demonstrates the complete native GSEA exchange path. We run a pre-ranked analysis with <code><a href="https://rdrr.io/pkg/clusterProfiler/man/GSEA.html">clusterProfiler::GSEA()</a></code> and its fgsea backend, serialize the resulting <code>gseaResult</code> with protsea, reconstruct it from JSON, verify the preserved data, and create clusterProfiler/enrichplot figures from the reconstructed object. Reconstruction does not rerun enrichment or permutation testing.</p>
+</header><p>This article demonstrates the complete native GSEA exchange path. We run a pre-ranked analysis with <code><a href="https://rdrr.io/pkg/clusterProfiler/man/GSEA.html">clusterProfiler::GSEA()</a></code> and its fgsea backend, serialize the resulting <code>gseaResult</code> with protseaR, reconstruct it from JSON, verify the preserved data, and create clusterProfiler/enrichplot figures from the reconstructed object. Reconstruction does not rerun enrichment or permutation testing.</p>
 <section id="prepare-a-ranked-list-and-gene-sets" class="level2"><h2 class="anchored" data-anchor-id="prepare-a-ranked-list-and-gene-sets">Prepare a ranked list and gene sets</h2>
 <p>The example is deterministic and self-contained. The ranking contains 120 proteins. Two pathways occupy opposite ends of the ranking, while a third contains proteins from both ends.</p>
 <div class="cell">
@@ -4534,17 +4534,17 @@ BOTH_ENDS      5.532787e-02</code></pre>
 </section><section id="serialize-and-deserialize" class="level2"><h2 class="anchored" data-anchor-id="serialize-and-deserialize">Serialize and deserialize</h2>
 <p><code>gsea_result_data()</code> creates the shared R representation. <code>write_gsea_result_json()</code> writes it as JSON for file exchange. The same JSON text can be stored directly in a MuData <code>uns</code> entry and passed to <code>decode_gsea_json()</code> without an intermediate file.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">document</span> <span class="op">&lt;-</span> <span class="fu">protsea</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/protsea/man/gsea_result_data.html">gsea_result_data</a></span><span class="op">(</span></span>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">document</span> <span class="op">&lt;-</span> <span class="fu">protseaR</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/protseaR/man/gsea_result_data.html">gsea_result_data</a></span><span class="op">(</span></span>
 <span>  results <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>treatment_vs_control <span class="op">=</span> <span class="va">native</span><span class="op">)</span>,</span>
 <span>  category <span class="op">=</span> <span class="st">&quot;Example pathways&quot;</span>,</span>
 <span>  method <span class="op">=</span> <span class="st">&quot;fgsea&quot;</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">json_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">&quot;.json&quot;</span><span class="op">)</span></span>
-<span><span class="fu">protsea</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/protsea/man/write_gsea_result_json.html">write_gsea_result_json</a></span><span class="op">(</span><span class="va">document</span>, <span class="va">json_path</span><span class="op">)</span></span>
+<span><span class="fu">protseaR</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/protseaR/man/write_gsea_result_json.html">write_gsea_result_json</a></span><span class="op">(</span><span class="va">document</span>, <span class="va">json_path</span><span class="op">)</span></span>
 <span><span class="va">json_text</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/readLines.html">readLines</a></span><span class="op">(</span><span class="va">json_path</span>, warn <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>, collapse <span class="op">=</span> <span class="st">&quot;\n&quot;</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">restored</span> <span class="op">&lt;-</span> <span class="fu">protsea</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/protsea/man/decode_gsea_json.html">decode_gsea_json</a></span><span class="op">(</span><span class="va">json_text</span><span class="op">)</span><span class="op">[[</span><span class="st">&quot;treatment_vs_control&quot;</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="st">&quot;Example pathways&quot;</span><span class="op">]</span><span class="op">]</span></span>
+<span><span class="va">restored</span> <span class="op">&lt;-</span> <span class="fu">protseaR</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/protseaR/man/decode_gsea_json.html">decode_gsea_json</a></span><span class="op">(</span><span class="va">json_text</span><span class="op">)</span><span class="op">[[</span><span class="st">&quot;treatment_vs_control&quot;</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="st">&quot;Example pathways&quot;</span><span class="op">]</span><span class="op">]</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
 <span>  Property <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">&quot;Result table&quot;</span>, <span class="st">&quot;Ranked list&quot;</span>, <span class="st">&quot;Gene sets&quot;</span>, <span class="st">&quot;GSEA parameters&quot;</span><span class="op">)</span>,</span>
@@ -4640,12 +4640,12 @@ loaded via a namespace (and not attached):
   [1] DBI_1.3.0               gson_0.2.2              httr2_1.3.0            
   [4] rlang_1.3.0             magrittr_2.0.5          DOSE_4.6.0             
   [7] otel_0.3.0              ggridges_0.5.7          compiler_4.6.2         
- [10] RSQLite_3.53.3          png_0.1-9               systemfonts_1.3.3      
+ [10] RSQLite_3.54.1          png_0.1-9               systemfonts_1.3.4      
  [13] callr_3.8.0             vctrs_0.7.3             reshape2_1.4.5         
- [16] stringr_1.6.0           pkgconfig_2.0.3         crayon_1.5.3           
- [19] fastmap_1.2.0           XVector_0.52.0          labeling_0.4.3         
- [22] rmarkdown_2.32          enrichplot_1.32.1       ps_1.9.3               
- [25] protsea_0.1.0           purrr_1.2.2             bit_4.6.0              
+ [16] protseaR_0.1.0          stringr_1.6.0           pkgconfig_2.0.3        
+ [19] crayon_1.5.3            fastmap_1.2.0           XVector_0.52.0         
+ [22] labeling_0.4.3          rmarkdown_2.32          enrichplot_1.32.1      
+ [25] ps_1.9.3                purrr_1.2.2             bit_4.6.0              
  [28] xfun_0.62               cachem_1.1.0            aplot_0.3.2            
  [31] jsonlite_2.0.0          blob_1.3.0              tidydr_0.0.7           
  [34] tweenr_2.0.3            cluster_2.1.8.3         parallel_4.6.2         
@@ -4667,14 +4667,13 @@ loaded via a namespace (and not attached):
  [82] ggnewscale_0.5.2        ggiraph_0.9.7           fs_2.1.0               
  [85] grid_4.6.2              tidyr_1.3.2             ape_5.8-1              
  [88] AnnotationDbi_1.74.0    nlme_3.1-171            patchwork_1.3.2        
- [91] ggforce_0.5.0           cli_3.6.6               rappdirs_0.3.4         
- [94] fontBitstreamVera_0.1.1 dplyr_1.2.1             gtable_0.3.6           
- [97] yulab.utils_0.2.6       digest_0.6.39           fontquiver_0.2.1       
-[100] BiocGenerics_0.58.1     ggrepel_0.9.8           ggplotify_0.1.4        
-[103] htmlwidgets_1.6.4       farver_2.1.2            memoise_2.0.1          
-[106] htmltools_0.5.9         lifecycle_1.0.5         httr_1.4.9             
-[109] GO.db_3.23.1            fontLiberation_0.1.0    bit64_4.8.6            
-[112] MASS_7.3-66            </code></pre>
+ [91] ggforce_0.6.0           cli_3.6.6               fontBitstreamVera_0.1.1
+ [94] dplyr_1.2.1             gtable_0.3.6            yulab.utils_0.2.7      
+ [97] digest_0.6.39           fontquiver_0.2.1        BiocGenerics_0.58.1    
+[100] ggrepel_0.9.8           ggplotify_0.1.4         htmlwidgets_1.6.4      
+[103] farver_2.1.2            memoise_2.0.1           htmltools_0.5.9        
+[106] lifecycle_1.0.5         httr_1.4.9              GO.db_3.23.1           
+[109] fontLiberation_0.1.0    bit64_4.8.6             MASS_7.3-66            </code></pre>
 </div>
 </div>
 
@@ -5209,7 +5208,7 @@ loaded via a namespace (and not attached):
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> &quot;clusterProfiler GSEA JSON round trip&quot;</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> &quot;Run with fgsea, serialize with protsea, reconstruct, and plot&quot;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> &quot;Run with fgsea, serialize with protseaR, reconstruct, and plot&quot;</span></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="an">vignette:</span><span class="co"> &gt;</span></span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">  %\VignetteIndexEntry{clusterProfiler GSEA JSON round trip}</span></span>
@@ -5217,7 +5216,7 @@ loaded via a namespace (and not attached):
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">  %\VignetteEncoding{UTF-8}</span></span>
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>This article demonstrates the complete native GSEA exchange path. We run a pre-ranked analysis with <span class="in">`clusterProfiler::GSEA()`</span> and its fgsea backend, serialize the resulting <span class="in">`gseaResult`</span> with protsea, reconstruct it from JSON, verify the preserved data, and create clusterProfiler/enrichplot figures from the reconstructed object. Reconstruction does not rerun enrichment or permutation testing.</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>This article demonstrates the complete native GSEA exchange path. We run a pre-ranked analysis with <span class="in">`clusterProfiler::GSEA()`</span> and its fgsea backend, serialize the resulting <span class="in">`gseaResult`</span> with protseaR, reconstruct it from JSON, verify the preserved data, and create clusterProfiler/enrichplot figures from the reconstructed object. Reconstruction does not rerun enrichment or permutation testing.</span>
 <span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Prepare a ranked list and gene sets</span></span>
 <span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
@@ -5275,17 +5274,17 @@ loaded via a namespace (and not attached):
 <span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb10-73"><a href="#cb10-73" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: serialize</span></span>
 <span id="cb10-74"><a href="#cb10-74" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a>document <span class="ot">&lt;-</span> protsea<span class="sc">::</span><span class="fu">gsea_result_data</span>(</span>
+<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a>document <span class="ot">&lt;-</span> protseaR<span class="sc">::</span><span class="fu">gsea_result_data</span>(</span>
 <span id="cb10-76"><a href="#cb10-76" aria-hidden="true" tabindex="-1"></a>  <span class="at">results =</span> <span class="fu">list</span>(<span class="at">treatment_vs_control =</span> native),</span>
 <span id="cb10-77"><a href="#cb10-77" aria-hidden="true" tabindex="-1"></a>  <span class="at">category =</span> <span class="st">&quot;Example pathways&quot;</span>,</span>
 <span id="cb10-78"><a href="#cb10-78" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;fgsea&quot;</span></span>
 <span id="cb10-79"><a href="#cb10-79" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb10-80"><a href="#cb10-80" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-81"><a href="#cb10-81" aria-hidden="true" tabindex="-1"></a>json_path <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.json&quot;</span>)</span>
-<span id="cb10-82"><a href="#cb10-82" aria-hidden="true" tabindex="-1"></a>protsea<span class="sc">::</span><span class="fu">write_gsea_result_json</span>(document, json_path)</span>
+<span id="cb10-82"><a href="#cb10-82" aria-hidden="true" tabindex="-1"></a>protseaR<span class="sc">::</span><span class="fu">write_gsea_result_json</span>(document, json_path)</span>
 <span id="cb10-83"><a href="#cb10-83" aria-hidden="true" tabindex="-1"></a>json_text <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">readLines</span>(json_path, <span class="at">warn =</span> <span class="cn">FALSE</span>), <span class="at">collapse =</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb10-84"><a href="#cb10-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-85"><a href="#cb10-85" aria-hidden="true" tabindex="-1"></a>restored <span class="ot">&lt;-</span> protsea<span class="sc">::</span><span class="fu">decode_gsea_json</span>(json_text)[[<span class="st">&quot;treatment_vs_control&quot;</span>]][[<span class="st">&quot;Example pathways&quot;</span>]]</span>
+<span id="cb10-85"><a href="#cb10-85" aria-hidden="true" tabindex="-1"></a>restored <span class="ot">&lt;-</span> protseaR<span class="sc">::</span><span class="fu">decode_gsea_json</span>(json_text)[[<span class="st">&quot;treatment_vs_control&quot;</span>]][[<span class="st">&quot;Example pathways&quot;</span>]]</span>
 <span id="cb10-86"><a href="#cb10-86" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-87"><a href="#cb10-87" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
 <span id="cb10-88"><a href="#cb10-88" aria-hidden="true" tabindex="-1"></a>  <span class="at">Property =</span> <span class="fu">c</span>(<span class="st">&quot;Result table&quot;</span>, <span class="st">&quot;Ranked list&quot;</span>, <span class="st">&quot;Gene sets&quot;</span>, <span class="st">&quot;GSEA parameters&quot;</span>),</span>
@@ -5346,7 +5345,7 @@ loaded via a namespace (and not attached):
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/prolfqua/protsea/blob/main/vignettes/GSEA_roundtrip.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/prolfqua/protseaR/blob/main/vignettes/GSEA_roundtrip.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {

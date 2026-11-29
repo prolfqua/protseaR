@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>protsea</title>
+<title>protseaR</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -121,7 +121,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">protsea</span>
+    <span class="navbar-title">protseaR</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -130,7 +130,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/prolfqua/protsea"> <i class="bi bi-github" role="img" aria-label="protsea GitHub">
+    <a class="nav-link" href="https://github.com/prolfqua/protseaR"> <i class="bi bi-github" role="img" aria-label="protseaR GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -282,24 +282,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<section id="protsea" class="level1">
-<h1>protsea</h1>
-<p><a href="https://prolfqua.github.io/protsea/">Documentation and vignette</a></p>
+<section id="protsear" class="level1">
+<h1>protseaR</h1>
+<p><a href="https://prolfqua.github.io/protseaR/">Documentation and vignette</a></p>
 <p>Shared enrichment JSON and clusterProfiler plotting conversions, extracted from <code>stringdbpy/stringGSEAplot</code> (source commit <code>7032a69</code>). Install with <code>make install</code>; run tests with <code>make test</code>. Report QMD sources live in <code>vignettes/</code> and are built and installed with the package.</p>
 <section id="native-gsea-round-trip" class="level2">
 <h2 class="anchored" data-anchor-id="native-gsea-round-trip">Native GSEA round trip</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>document <span class="ot">&lt;-</span> protsea<span class="sc">::</span><span class="fu">gsea_result_data</span>(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>document <span class="ot">&lt;-</span> protseaR<span class="sc">::</span><span class="fu">gsea_result_data</span>(</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">treatment_vs_control =</span> result), <span class="co"># clusterProfiler::GSEA() result</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">category =</span> <span class="st">"PTMSEA"</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>json <span class="ot">&lt;-</span> <span class="fu">as.character</span>(jsonlite<span class="sc">::</span><span class="fu">toJSON</span>(document, <span class="at">auto_unbox =</span> <span class="cn">TRUE</span>, <span class="at">digits =</span> <span class="cn">NA</span>, <span class="at">na =</span> <span class="st">"null"</span>))</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Store json directly in MuData uns; no intermediate file is required.</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>restored <span class="ot">&lt;-</span> protsea<span class="sc">::</span><span class="fu">decode_gsea_json</span>(json)<span class="sc">$</span>treatment_vs_control<span class="sc">$</span>PTMSEA</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>restored <span class="ot">&lt;-</span> protseaR<span class="sc">::</span><span class="fu">decode_gsea_json</span>(json)<span class="sc">$</span>treatment_vs_control<span class="sc">$</span>PTMSEA</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>enrichplot<span class="sc">::</span><span class="fu">gseaplot2</span>(restored, <span class="at">geneSetID =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For standalone file exchange, use <code>write_gsea_result_json(document, path)</code> and <code>decode_gsea_json(path)</code>. Existing STRING files remain readable through <code>read_gsea_json(path)</code>, returning nested <code>enrichResult</code> objects; <code>build_compareClusterResult()</code> supports cross-contrast plots.</p>
 </section>
 <section id="existing-format-and-additive-native-extension" class="level2">
 <h2 class="anchored" data-anchor-id="existing-format-and-additive-native-extension">Existing format and additive native extension</h2>
+<p>The JSON Schema <code>inst/schema/gsea_result.schema.json</code> describes the document. It is a copy of the schema in the Python package <a href="https://github.com/prolfqua/protsea">protsea</a>, which owns it; update it there first.</p>
 <p>The common document retains <code>data[contrast]</code> (a shared <code>gene_pool</code> and <code>categories</code>) and <code>rank_lists[contrast].entries</code>. STRING <code>metadata</code> and <code>links</code> are optional. Term fields remain compatible with stringdbpy and PTM consumers. <code>leading_edge_ids</code> carries the leading subset separately from full mapped <code>gene_ids</code>.</p>
 <p>For clusterProfiler results, each category additionally contains <code>gsea_result</code>:</p>
 <table class="caption-top table">
@@ -832,4 +833,4 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/prolfqua/protsea/blob/main/index.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/prolfqua/protseaR/blob/main/index.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div></div></footer></body></html>
