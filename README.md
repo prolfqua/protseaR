@@ -21,6 +21,8 @@ For standalone file exchange, use `write_gsea_result_json(document, path)` and `
 
 ## Existing format and additive native extension
 
+The JSON Schema `inst/schema/gsea_result.schema.json` describes the document. It is a copy of the schema in the Python package [protsea](https://github.com/prolfqua/protsea), which owns it; update it there first.
+
 The common document retains `data[contrast]` (a shared `gene_pool` and `categories`) and `rank_lists[contrast].entries`. STRING `metadata` and `links` are optional. Term fields remain compatible with stringdbpy and PTM consumers. `leading_edge_ids` carries the leading subset separately from full mapped `gene_ids`.
 
 For clusterProfiler results, each category additionally contains `gsea_result`:

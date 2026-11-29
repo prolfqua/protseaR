@@ -181,3 +181,16 @@ test_that("over-representation order is p-value, missing values last", {
   result <- data.frame(ID = c("c", "a", "b"), pvalue = c(NA, 0.01, 0.001), p.adjust = c(0.2, 0.02, 0.01))
   expect_equal(order_enrich_result(result)$ID, c("b", "a", "c"))
 })
+
+test_that("written native GSEA documents conform to the protsea schema", {
+  testthat::skip_if_not_installed("jsonvalidate")
+  validate <- jsonvalidate::json_validator(
+    system.file("schema", "gsea_result.schema.json", package = "protseaR"),
+    engine = "ajv"
+  )
+  doc <- gsea_result_data(list(A_vs_B = native_gsea()), "PTMSEA")
+  path <- tempfile(fileext = ".json")
+  on.exit(unlink(path))
+  write_gsea_result_json(doc, path)
+  expect_true(validate(read_gsea_json_text(path), verbose = TRUE))
+})

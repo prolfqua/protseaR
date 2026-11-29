@@ -28,6 +28,7 @@ Suggests:
     ggplot2,
     ggridges,
     ggupset,
+    jsonvalidate,
     knitr,
     patchwork,
     quarto,
